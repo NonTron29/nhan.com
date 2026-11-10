@@ -1,0 +1,195 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #f0f5fc;
+}
+
+.overlay::backdrop {
+  background: transparent;
+}
+
+.overlay[open] {
+  display: grid;
+  place-items: center;
+}
+
+.curtainLeft, .curtainRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  background: #111c31;
+  animation: openLeft 800ms 1900ms cubic-bezier(.65, 0, .25, 1) both;
+}
+
+.curtainLeft {
+  left: 0;
+}
+
+.curtainRight {
+  right: 0;
+  animation-name: openRight;
+}
+
+.scene {
+  position: relative;
+  width: min(100%, 960px);
+  max-height: 75svh;
+  overflow: visible;
+  animation: exit 400ms 2300ms both;
+}
+
+.grapeEntrance {
+  transform-origin: 400px 250px;
+  animation: appear 400ms both;
+}
+
+.halfLeft {
+  animation: splitLeft 1100ms 1250ms cubic-bezier(.45, 0, .3, 1) both;
+}
+
+.halfRight {
+  animation: splitRight 1100ms 1250ms cubic-bezier(.45, 0, .3, 1) both;
+}
+
+.arm {
+  animation: arm 2050ms 300ms both;
+}
+
+.gripperTop {
+  animation: gripTop 400ms 900ms both;
+}
+
+.gripperBottom {
+  animation: gripBottom 400ms 900ms both;
+}
+
+.shadow {
+  animation: exit 400ms 1900ms both;
+}
+
+.skip {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid #90a5c2;
+  border-radius: 999px;
+  background: #15233b;
+  color: #f0f5fc;
+  font: inherit;
+  cursor: pointer;
+}
+
+.skip span {
+  margin-left: 12px;
+  color: #9de0d0;
+}
+
+.skip:hover {
+  background: #253852;
+}
+
+.skip:focus-visible {
+  outline: 3px solid #c6a6ff;
+  outline-offset: 5px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes arm {
+  0% {
+    transform: translateX(-320px);
+  }
+  34%, 46% {
+    transform: translateX(0);
+  }
+  83% {
+    transform: translateX(-58px);
+  }
+  100% {
+    transform: translateX(-220px);
+  }
+}
+
+@keyframes gripTop {
+  to {
+    transform: translateY(9px);
+  }
+}
+
+@keyframes gripBottom {
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes splitLeft {
+  0% {
+    transform: translateX(0);
+  }
+  65% {
+    transform: translateX(-58px);
+  }
+  100% {
+    transform: translateX(-220px);
+  }
+}
+
+@keyframes splitRight {
+  0% {
+    transform: translateX(0);
+  }
+  65% {
+    transform: translateX(58px);
+  }
+  100% {
+    transform: translateX(220px);
+  }
+}
+
+@keyframes openLeft {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes openRight {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay[open] {
+    display: none;
+  }
+  .overlay *, .overlay *::before, .overlay *::after {
+    animation: none;
+  }
+}

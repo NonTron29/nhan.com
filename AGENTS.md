@@ -77,7 +77,7 @@ Technical skills
 - Languages: Python, Java, HTML/CSS, C#, C++, JavaScript, R, SQL, MATLAB
 - Tools and frameworks: Codex CLI, NumPy, SciPy, Pandas, PyTorch, AWS, TensorFlow, scikit-learn, Matplotlib, Docker, Neo4j, Django
 Inspiration sites
-The owner will add the exact inspiration URLs below. Do not begin the visual-design pass until the list is populated, unless the owner explicitly asks you to proceed without them.
+The external inspiration URLs remain pending. The owner-provided robotic-grape concept below is authoritative and sufficient to begin intro implementation when that step is requested; missing URLs do not block it. Do not invent inspiration websites or attribution. This documentation update does not implement the intro.
 Pending inspiration URLs (none reviewed):
 INSPIRATION_URL_1=
 INSPIRATION_URL_2=
@@ -92,13 +92,28 @@ For each supplied reference, document:
 7. Project-card and case-study presentation
 Synthesize the strongest ideas into one coherent design. Do not clone a reference, copy its prose, reuse proprietary assets, or imitate distinctive branding. Explain which general design principles were adopted from each reference.
 Visual direction
-Use a modern, dark, technical visual system that supports the subject matter without becoming a stereotypical neon terminal theme.
-- Favor near-black or deep navy backgrounds, high-contrast text, and one restrained cool accent.
-- Use precise typography, subtle grids, thin dividers, and controlled technical details.
-- Make the work and evidence more prominent than decoration.
-- Avoid excessive gradients, glassmorphism, glowing cards, particle backgrounds, skill-progress bars, fake terminal copy, and generic stock photos.
-- Use animation sparingly and respect prefers-reduced-motion.
-- The design must remain polished on mobile, tablet, and desktop.
+Use a polished, cartoon-inspired robotic-surgery identity that communicates precision, medical robotics, and personality while remaining professional for recruiters and research mentors. This owner-provided concept supersedes the previous restrained dark-technical direction.
+- Use clean 2D vector-style artwork with rounded, expressive forms and controlled cartoon styling.
+- Make the robotic arms recognizable as surgical technology, but do not copy Intuitive Surgical or any other company's proprietary robotic-system design.
+- Keep the grape friendly and stylized, not photorealistic. Avoid a childish, graphic, or gimmicky presentation.
+- Use grape purple as a recognizable accent with deep navy, cool blue, teal, soft white, or similar medically technical colors.
+- Maintain strong typography, clear project presentation, precise spacing, hierarchy, and readable contrast after the reveal.
+- Carry subtle grape, robotic, and surgical motifs into dividers, icons, hover states, or project details without overwhelming the content.
+- Keep résumé content and projects more important than decoration.
+- Do not use fake terminal interfaces, stock photography, excessive neon, generic particle effects, or unrelated medical imagery.
+- Do not depict blood, organs, incisions, injury, gore, or realistic surgery.
+- Final font selection, exact color values, exact spacing, motion references, project-card composition, and inspiration-derived details remain refinements that can be adjusted later. No external design attribution is established.
+Intro behavior
+- Show a stylized grape centered in a full-viewport overlay above the already-rendered homepage.
+- Two friendly robotic surgical arms enter from opposite sides; the grippers gently secure the grape, then pull it apart into two halves.
+- The opening between the halves expands into the portfolio, revealing the interface from the center and transitioning naturally into the hero.
+- Keep the full sequence approximately 2-3 seconds. Include a visible, keyboard-accessible “Skip intro” control that immediately reveals the homepage.
+- Normally play once per browser session; mark completion or skipping for the session. Repeated navigation between portfolio pages must not replay it. If session storage is unavailable, default to skipping rather than repeated interruption.
+- For `prefers-reduced-motion: reduce`, provide an immediate or minimal reveal without the arm movement, splitting, or expanding motion.
+- Render essential homepage content independently of the intro. It must remain available if JavaScript is disabled, animation code fails, or asset loading fails; the overlay must fail open and must not delay essential content loading.
+- Never permanently trap focus or block keyboard navigation. Keep Skip intro reachable with visible focus; avoid focus landing on obscured controls. On skip/completion, remove the overlay and any temporary focus restrictions; if focus was on the removed control, move it to an appropriate visible hero target without stealing focus otherwise.
+- Support mobile, tablet, and desktop; keep the grape, arms, and Skip intro within safe viewport bounds, with no horizontal overflow.
+- Do not autoplay sound. Prefer lightweight local vector assets and CSS or framework-native animation over a large video file. Justify any animation dependency before installation.
 Information architecture
 Start with a focused one-page portfolio plus dedicated project case-study routes.
 Required homepage sections
@@ -143,7 +158,7 @@ Milestone 1 - Foundation
 - Build the semantic homepage structure with local typed data.
 Milestone 2 - Design system
 - Establish color, typography, spacing, container, button, link, and card primitives.
-- Implement the visual direction after reviewing the inspiration sites.
+- Implement the owner-provided robotic-grape direction when requested; incorporate external inspiration refinements when supplied. Do not block the intro on missing URLs.
 - Build responsive navigation and accessible mobile behavior.
 Milestone 3 - Reusable content model
 - Define typed experience, project, education, and skill data.

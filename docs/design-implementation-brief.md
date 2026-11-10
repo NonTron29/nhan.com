@@ -1,6 +1,6 @@
 # Portfolio design and implementation brief
 
-Status: completed documentation-planning step. The résumé has been inspected; visual specifics remain provisional until inspiration review. No interface implementation is included.
+Status: completed documentation-planning step. The résumé has been inspected; the owner-provided robotic-grape concept is authoritative, with visual refinements open for later inspiration review. No interface implementation is included.
 
 ## Purpose and evidence
 
@@ -47,17 +47,46 @@ Homepage details:
 
 ## Visual and interaction direction
 
-AGENTS.md establishes a provisional modern dark technical direction. The following principles are established requirements; exact visual choices remain subject to inspiration review:
+Use a polished, cartoon-inspired robotic-surgery identity that communicates precision, medical robotics, and personality while remaining professional for recruiters and research mentors. This owner-provided concept supersedes the previous restrained dark-technical direction.
 
-| Area | Direction from requirements / remaining decision |
-| --- | --- |
-| Typography | Precise, readable hierarchy. Existing Geist Sans and Geist Mono are available; confirm roles, weights, and type scale after reference review. Reserve technical styling for useful labels. |
-| Color | Near-black or deep navy, high-contrast text, one restrained cool accent. Exact tokens await reference review and WCAG AA contrast validation. |
-| Surfaces | Subtle grids and thin dividers; keep project work more prominent than decoration. No fake terminal interface, excessive neon, glassmorphism, particles, glowing card walls, stock photography, or skill-progress bars; avoid excessive gradients. |
-| Spacing | Precise spacing and strong hierarchy, with generous section separation and denser project evidence; define spacing tokens, container width, and mobile gutters after review. |
-| Responsive layout | Preserve section order on mobile; let content determine column changes. Validate at 390 × 844, 768 × 1024, and 1440 × 900. |
-| Navigation | Section anchors on home; clear links back from case studies. Plan keyboard access, visible focus, and an accessible mobile navigation pattern if collapse is needed. |
-| Interactions | Clear link and card hover/focus feedback, restrained motion, reduced-motion support. No animation should hide content or block navigation. |
+- Use clean 2D vector-style artwork with rounded, expressive forms and controlled cartoon styling.
+- Make the robotic arms recognizable as surgical technology, but do not copy Intuitive Surgical or any other company's proprietary robotic-system design.
+- Keep the grape friendly and stylized, not photorealistic. Avoid a childish, graphic, or gimmicky presentation.
+- Use grape purple as a recognizable accent with deep navy, cool blue, teal, soft white, or similar medically technical colors.
+- Maintain strong typography, clear project presentation, precise spacing, hierarchy, and readable contrast after the reveal.
+- Carry subtle grape, robotic, and surgical motifs into dividers, icons, hover states, or project details without overwhelming the content.
+- Keep résumé content and projects more important than decoration.
+- Do not use fake terminal interfaces, stock photography, excessive neon, generic particle effects, or unrelated medical imagery.
+- Do not depict blood, organs, incisions, injury, gore, or realistic surgery.
+- Final font selection, exact color values, exact spacing, motion references, project-card composition, and inspiration-derived details remain refinements that can be adjusted later. No external design attribution is established.
+
+The revealed homepage retains the existing order: hero, featured projects, research and engineering experience, technical toolkit, education, and contact. Grape purple and cool medical-technology accents may continue throughout, with text readability and recruiter usability taking priority.
+
+## Robotic-grape intro sequence and behavior
+
+The full sequence is:
+
+1. A friendly stylized grape is centered on screen.
+2. Two friendly robotic surgical arms enter from opposite sides.
+3. The grippers gently secure the grape.
+4. The arms pull the grape into two halves.
+5. The opening between the halves expands into the portfolio.
+6. The portfolio interface is revealed from the center, settling naturally into the hero.
+
+Implementation requirements:
+
+- Show a stylized grape centered in a full-viewport overlay above the already-rendered homepage.
+- Two friendly robotic surgical arms enter from opposite sides; the grippers gently secure the grape, then pull it apart into two halves.
+- The opening between the halves expands into the portfolio, revealing the interface from the center and transitioning naturally into the hero.
+- Keep the full sequence approximately 2-3 seconds. Include a visible, keyboard-accessible “Skip intro” control that immediately reveals the homepage.
+- Normally play once per browser session; mark completion or skipping for the session. Repeated navigation between portfolio pages must not replay it. If session storage is unavailable, default to skipping rather than repeated interruption.
+- For `prefers-reduced-motion: reduce`, provide an immediate or minimal reveal without the arm movement, splitting, or expanding motion.
+- Render essential homepage content independently of the intro. It must remain available if JavaScript is disabled, animation code fails, or asset loading fails; the overlay must fail open and must not delay essential content loading.
+- Never permanently trap focus or block keyboard navigation. Keep Skip intro reachable with visible focus; avoid focus landing on obscured controls. On skip/completion, remove the overlay and any temporary focus restrictions; if focus was on the removed control, move it to an appropriate visible hero target without stealing focus otherwise.
+- Support mobile, tablet, and desktop; keep the grape, arms, and Skip intro within safe viewport bounds, with no horizontal overflow.
+- Do not autoplay sound. Prefer lightweight local vector assets and CSS or framework-native animation over a large video file. Justify any animation dependency before installation.
+
+Treat the artwork as decorative, not a claim about clinical procedures or affiliation with a device manufacturer. Keep Skip intro labeled for assistive technology; hide decorative SVG details from the accessibility tree. The intro must remain professional rather than distracting from the work.
 
 ## Pending inputs
 
@@ -65,7 +94,7 @@ AGENTS.md establishes a provisional modern dark technical direction. The followi
 - Inspiration URL 2
 - Inspiration URL 3
 
-No inspiration sites have been reviewed; no sources or adopted ideas are attributed. Pending inspiration review: final font selection, exact color values, exact spacing scale, motion references, project-card composition, and any design attribution. Existing Geist setup does not establish the final font choice.
+No external inspiration sites have been reviewed; no external sources or adopted ideas are attributed. The robotic-grape concept comes directly from the owner and is sufficient to begin the intro implementation when requested, without waiting for these URLs. Final font selection, exact color values, exact spacing scale, motion references, project-card composition, and any inspiration-derived details or attribution remain later refinements. Existing Geist setup does not establish the final font choice.
 
 For each supplied site, record section order; type scale; palette, contrast, borders, and surfaces; spacing and density; navigation; motion and hover/focus behavior; project cards and case studies. Document the general principles adopted from each and synthesize one direction without copying branding, prose, or assets.
 
@@ -83,11 +112,14 @@ components/
   layout/                       SiteHeader, SiteFooter, Container
   sections/                     Hero, FeaturedWork, Experience, Toolkit,
                                 Education, Contact
+  intro/                        IntroOverlay, RoboticGrapeScene, SkipIntro
   projects/                     ProjectCard, ProjectCaseStudy
   ui/                           SectionHeading, TextLink, Tag
 data/
   portfolio.ts                  typed local content
 ```
+
+The homepage also composes a small client-side IntroOverlay above independently rendered content; RoboticGrapeScene and SkipIntro belong inside that overlay. Session state and animation lifecycle stay separate from portfolio content data.
 
 Hierarchy: RootLayout contains SiteHeader, page content, and SiteFooter. Home composes the six ordered section components; FeaturedWork renders ProjectCard entries. Each project route supplies one Project to ProjectCaseStudy. Container, SectionHeading, TextLink, and Tag support those components.
 
@@ -120,9 +152,9 @@ Do not expose patient-level data, proprietary datasets, confidential implementat
 
 Each future milestone is separately authorized and receives a small conventional commit after its checks; do not implement later milestones early.
 
-1. This step: commit only this brief as `docs: add portfolio design brief`.
+1. Planning: the initial brief was committed as `docs: add portfolio design brief`. This direction update commits only AGENTS.md and this brief as `docs: define robotic surgery reveal`; it does not implement the animation.
 2. Foundation: semantic homepage and minimal typed local data. Explain App Router, components, JSX, props, and TypeScript in plain language. Suggested commit: `feat: add portfolio homepage structure`.
-3. Design system: after inspiration review, finalize tokens, typography, responsive layout, navigation, and accessible interactions. Suggested commit: `feat: style portfolio design system`.
+3. Design system: implement the owner-provided robotic-grape identity, responsive layout, navigation, and accessible interactions when requested. The intro can proceed without external URLs as a separate focused commit (`feat: add robotic grape reveal`), once the homepage can render independently; verify skip, session behavior, reduced motion, keyboard focus, failure fallback, and all three viewport sizes. Fonts, exact tokens, and external inspiration details can be refined later. Suggested design-system commit: `feat: style portfolio design system`.
 4. Reusable content model: consolidate typed experience, education, skills, and project data with reusable rendering. Suggested commit: `refactor: organize portfolio content components`.
 5. Case studies: shared dynamic project routes, supported content, metadata, and unknown-slug handling. Suggested commit: `feat: add project case studies`.
 6. Contact backend: validated contact flow with Zod, server-side validation, loading, success/failure, and spam prevention. Suggested commit: `feat: add validated contact flow`.

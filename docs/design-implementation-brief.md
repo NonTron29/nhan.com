@@ -1,0 +1,134 @@
+# Portfolio design and implementation brief
+
+Status: completed documentation-planning step. The résumé has been inspected; visual specifics remain provisional until inspiration review. No interface implementation is included.
+
+## Purpose and evidence
+
+Build a recruiter-facing portfolio for Nhan Tran, a Johns Hopkins computer science student seeking software engineering and AI/ML research opportunities, with biomedical applications as a connecting theme. Lead with concrete work and explain technical decisions clearly.
+
+Reviewed: root `AGENTS.md`, `CLAUDE.md`, `README.md`, app source, package configuration, and repository file inventory. The app is an unchanged Next.js starter: Next.js 16.3.5, React 19.2.8, strict TypeScript, Tailwind CSS 4, npm lockfile, Geist font setup, and ESLint. Only `/` currently exists. No project imagery, tests, or formatter configuration was found. Existing owner edits to README.md, AGENTS.md, and .gitignore are outside this commit.
+
+The latest software résumé at `references/private/Nhan_Software_Resume.pdf` was successfully read in place using macOS PDFKit (one page). `git check-ignore -v` confirms `/references/private/` is ignored by .gitignore. The source was not copied, moved, renamed, or added to Git. Only portfolio-relevant facts are summarized below.
+
+The audience is technical recruiters, engineering hiring managers, and research mentors in AI/ML, biomedical imaging, computational medicine, genomics, and surgical technology. The goal is to demonstrate technical depth and complete application delivery with understandable evidence, while supporting the owner's incremental learning of React and TypeScript.
+
+## Verified résumé content and comparison
+
+| Area | Verified portfolio facts |
+| --- | --- |
+| Education | Johns Hopkins University, Baltimore; B.S. Computer Science, 2025-2028. Coursework: Intermediate Programming, Data Structures and Algorithms, Machine Learning Foundations, Linear Algebra, Probability and Statistics, Scientific Programming in Python. |
+| Mayo Clinic | Machine Learning Research Intern, June 2026-Present. Python/MATLAB preprocessing and inference for neuroradiological graph-convolutional models in STEALTH; pipeline input, tensor, and data-flow validation; contribution to glioma-recurrence modeling with imbalanced MRI and biopsy datasets. |
+| Johns Hopkins Medicine | Undergraduate Research Assistant, May 2026-Present. Longitudinal liquid-biopsy/genomic analysis involving 300+ breast-cancer patients; Python, Pandas, NumPy, and Matplotlib pipelines for timepoint standardization and variant-allele-frequency analysis; precision-oncology visualizations and statistics. |
+| LSCR Lab | Data Engineer Intern, April-August 2026. Alignment of 3D scans with 2D endoscopic video; multimodal surgical-data curation; imaging-format, annotation, and input validation. |
+| MUSiiC Lab | Undergraduate Machine Learning Research Assistant, January 2026-Present. Reproducible preprocessing, labeling, dataset versioning, and data splits; hundreds of annotated images for computer vision/U-Net; pathology classifiers evaluated using ROC-AUC, sensitivity, specificity, and confusion matrices; labeling refinement through error analysis. |
+| PlasmidCheck | Django, Celery, Redis, PostgreSQL, Plotly.js, Pytest. Authenticated uploads, job-status REST endpoints, access-controlled results, JSON/CSV/TSV downloads, persistent job states, enqueue-after-commit behavior, and duplicate-task handling. |
+| Dental classifier | Python, PyTorch, Torchvision, Pandas, PIL. Fine-tuned ResNet-18, custom Dataset/DataLoader, train/validation/test separation, precision/recall/F1 and confusion-matrix evaluation. No numerical model scores are supplied. |
+| Languages | Python, Java, HTML/CSS, C#, C++, JavaScript, R, SQL, MATLAB. |
+| Tools/frameworks | Codex CLI, NumPy, SciPy, Pandas, PyTorch, AWS, TensorFlow, scikit-learn, Matplotlib, Docker, Neo4j, Django. |
+
+Comparison with AGENTS.md: no conflicting education, employer, role, date, technology, or outcome facts were found. AGENTS.md abbreviates the MUSiiC work; the résumé additionally specifies dataset versioning and data splits. The résumé lists the dental classifier before PlasmidCheck, whereas AGENTS.md explicitly makes PlasmidCheck the first featured project. Preserve that intentional editorial priority rather than treating résumé order as a factual ranking. Normalize technology capitalization only; do not increase ownership or imply clinical validation. “Present” reflects the supplied résumé, not independent verification of employment today.
+
+## Page structure and routes
+
+| Route | Required content, in order |
+| --- | --- |
+| `/` | Header/navigation; hero; featured work; research and engineering experience; technical toolkit; education; contact; footer |
+| `/projects/plasmidcheck` | Back-to-work link; project overview; problem and significance; personal responsibilities; system design; decisions and tradeoffs; testing/evaluation; lessons and next steps; contact/footer |
+| `/projects/dental-xray-classifier` | Same case-study structure, emphasizing dataset separation, model training, and evaluation |
+
+Homepage details:
+
+- Hero: name, concise positioning, confirmed current focus, and links to work and contact.
+- Featured work: PlasmidCheck first (full-stack), dental X-ray classifier second (ML). Each entry needs a summary, technologies, supported evidence, and internal case-study link. External links appear only after verification.
+- Experience: concise list covering Mayo Clinic, Johns Hopkins Medicine, LSCR Lab, and MUSiiC Lab; use the verified dates and contribution scope above.
+- Toolkit: group verified skills by purpose, such as software delivery, ML/data analysis, and biomedical computation. Avoid proficiency scores and logo walls.
+- Education: university, degree, dates, and selected relevant coursework.
+- Contact: supplied email, LinkedIn, and GitHub; omit phone number. Use direct links initially; a contact form belongs to a later milestone.
+
+## Visual and interaction direction
+
+AGENTS.md establishes a provisional modern dark technical direction. The following principles are established requirements; exact visual choices remain subject to inspiration review:
+
+| Area | Direction from requirements / remaining decision |
+| --- | --- |
+| Typography | Precise, readable hierarchy. Existing Geist Sans and Geist Mono are available; confirm roles, weights, and type scale after reference review. Reserve technical styling for useful labels. |
+| Color | Near-black or deep navy, high-contrast text, one restrained cool accent. Exact tokens await reference review and WCAG AA contrast validation. |
+| Surfaces | Subtle grids and thin dividers; keep project work more prominent than decoration. No fake terminal interface, excessive neon, glassmorphism, particles, glowing card walls, stock photography, or skill-progress bars; avoid excessive gradients. |
+| Spacing | Precise spacing and strong hierarchy, with generous section separation and denser project evidence; define spacing tokens, container width, and mobile gutters after review. |
+| Responsive layout | Preserve section order on mobile; let content determine column changes. Validate at 390 × 844, 768 × 1024, and 1440 × 900. |
+| Navigation | Section anchors on home; clear links back from case studies. Plan keyboard access, visible focus, and an accessible mobile navigation pattern if collapse is needed. |
+| Interactions | Clear link and card hover/focus feedback, restrained motion, reduced-motion support. No animation should hide content or block navigation. |
+
+## Pending inputs
+
+- Inspiration URL 1
+- Inspiration URL 2
+- Inspiration URL 3
+
+No inspiration sites have been reviewed; no sources or adopted ideas are attributed. Pending inspiration review: final font selection, exact color values, exact spacing scale, motion references, project-card composition, and any design attribution. Existing Geist setup does not establish the final font choice.
+
+For each supplied site, record section order; type scale; palette, contrast, borders, and surfaces; spacing and density; navigation; motion and hover/focus behavior; project cards and case studies. Document the general principles adopted from each and synthesize one direction without copying branding, prose, or assets.
+
+## Planned components and data
+
+A component is a reusable piece of a page; typed data describes the content that those pieces receive. Keep content separate from layout so factual edits do not require rewriting markup.
+
+```text
+app/
+  layout.tsx                    shared document shell and metadata
+  page.tsx                      homepage composition
+  projects/[slug]/page.tsx       shared case-study rendering, added later
+  projects/[slug]/not-found.tsx  unknown-project handling, added later
+components/
+  layout/                       SiteHeader, SiteFooter, Container
+  sections/                     Hero, FeaturedWork, Experience, Toolkit,
+                                Education, Contact
+  projects/                     ProjectCard, ProjectCaseStudy
+  ui/                           SectionHeading, TextLink, Tag
+data/
+  portfolio.ts                  typed local content
+```
+
+Hierarchy: RootLayout contains SiteHeader, page content, and SiteFooter. Home composes the six ordered section components; FeaturedWork renders ProjectCard entries. Each project route supplies one Project to ProjectCaseStudy. Container, SectionHeading, TextLink, and Tag support those components.
+
+Planned TypeScript content contracts (design only; place exported types beside local data initially):
+
+- `Profile`: string name, positioning, currentFocus, and typed contact links (`email`, `linkedin`, `github`).
+- `Project`: slug union (`plasmidcheck` or `dental-xray-classifier`), string title and summary, category union (`full-stack` or `machine-learning`), string-array technologies, optional verified repository/demo links, optional approved image with alt text, and ordered case-study sections.
+- `CaseStudySection`: stable ID, heading, supported paragraphs, optional evidence and source notes. Missing answers remain explicit `TODO(nhan):` questions during drafting.
+- `Experience`: string ID, organization and role, year-month start date, nullable end date (null means current), and string-array supported contribution summaries.
+- `SkillGroup`: purpose label and verified skill names.
+- `Education`: institution, degree, location, dates, coursework.
+
+Use stable IDs for list rendering and project slugs for route lookup. Keep provenance and unresolved questions with draft content; do not turn missing facts into public claims. Prefer server components; introduce browser-side state only for interactions that need it. No database, authentication, admin tools, or contact backend in the initial static work.
+
+## Responsive layout and accessibility
+
+Use a single-column reading order on small screens, content-driven columns for featured work on wider screens, and a bounded content container. Keep timeline content in document order. Allow skill tags and navigation to wrap; size media within its container with reserved aspect ratios to prevent layout shift. Use readable line lengths and flexible type sizes. Validate at 390 × 844, 768 × 1024, and 1440 × 900, plus narrow-width and zoom checks; exact breakpoints follow content needs.
+
+Use semantic header, navigation, main, section, and footer landmarks; one page heading and ordered subheadings; a skip link; descriptive link text; visible keyboard focus; sufficient target sizes; and WCAG AA contrast. Do not convey meaning through color alone. Supply alt text for meaningful imagery and empty alt text for decoration. Any mobile menu must expose its expanded state, support keyboard operation and closing, and preserve focus sensibly. Respect prefers-reduced-motion; content must remain available without animation. Avoid nested interactive controls in cards and unintended horizontal scrolling.
+
+## Content, privacy, and research constraints
+
+The résumé is now verified and is not a pending input. Keep it private and ignored: never publish or bundle the original, its phone number, or unnecessary personal details. A future download requires a separately approved public-safe artifact; this step adds no download. Contact uses the email, LinkedIn, and GitHub supplied by AGENTS.md; only add external project URLs when verified.
+
+Write concise web copy from verified facts without exaggerating ownership, results, or clinical impact. The résumé does not provide numerical project performance results, detailed tradeoff rationales, complete testing evidence, lessons, or next steps. During case-study authoring, use explicit `TODO(nhan):` questions for unsupported answers rather than invented claims. Omit unavailable links and imagery. These are authoring constraints, not additional pending inputs for this planning step.
+
+Do not expose patient-level data, proprietary datasets, confidential implementation details, internal screenshots, or unpublished research results. Public project evidence must be approved for release; the presence of a topic on the résumé does not authorize disclosure of its underlying data. Keep provenance notes separate from rendered public content.
+
+## Implementation and commit sequence
+
+Each future milestone is separately authorized and receives a small conventional commit after its checks; do not implement later milestones early.
+
+1. This step: commit only this brief as `docs: add portfolio design brief`.
+2. Foundation: semantic homepage and minimal typed local data. Explain App Router, components, JSX, props, and TypeScript in plain language. Suggested commit: `feat: add portfolio homepage structure`.
+3. Design system: after inspiration review, finalize tokens, typography, responsive layout, navigation, and accessible interactions. Suggested commit: `feat: style portfolio design system`.
+4. Reusable content model: consolidate typed experience, education, skills, and project data with reusable rendering. Suggested commit: `refactor: organize portfolio content components`.
+5. Case studies: shared dynamic project routes, supported content, metadata, and unknown-slug handling. Suggested commit: `feat: add project case studies`.
+6. Contact backend: validated contact flow with Zod, server-side validation, loading, success/failure, and spam prevention. Suggested commit: `feat: add validated contact flow`.
+7. Persistence: explain and introduce PostgreSQL/Prisma only after static content and components are stable. Suggested commit: `feat: persist contact submissions`.
+8. Testing/deployment readiness: targeted Vitest and Playwright coverage, accessibility, responsive and production checks. Suggested commit: `test: cover critical portfolio flows`. Deployment requires its own authorization; authentication/admin remain optional and separately requested.
+
+Read relevant installed Next.js guides before application code changes. Preserve npm and its lockfile. Prefer server components, keep data/presentation/server logic separate, and introduce dependencies only with a clear purpose. Future implementation checks include formatting, lint, TypeScript, relevant tests, production build, keyboard and viewport inspection. Add useful tests with the behavior they verify; the final testing milestone expands critical-flow coverage.
+
+For this documentation-only step, review Markdown structure, factual consistency, whitespace, staged scope, and private-file exclusion. Runtime, build, and viewport checks are not required. No application source files change. The planning step is complete with inspiration-dependent details explicitly deferred.

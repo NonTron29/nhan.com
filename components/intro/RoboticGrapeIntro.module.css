@@ -77,34 +77,6 @@
   animation: exit 400ms 1900ms both;
 }
 
-.skip {
-  position: absolute;
-  right: max(24px, env(safe-area-inset-right));
-  bottom: max(24px, env(safe-area-inset-bottom));
-  min-height: 48px;
-  padding: 10px 20px;
-  border: 1px solid #90a5c2;
-  border-radius: 999px;
-  background: #15233b;
-  color: #f0f5fc;
-  font: inherit;
-  cursor: pointer;
-}
-
-.skip span {
-  margin-left: 12px;
-  color: #9de0d0;
-}
-
-.skip:hover {
-  background: #253852;
-}
-
-.skip:focus-visible {
-  outline: 3px solid #c6a6ff;
-  outline-offset: 5px;
-}
-
 @keyframes appear {
   from {
     opacity: 0;

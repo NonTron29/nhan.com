@@ -134,9 +134,6 @@ export default function RoboticGrapeIntro() {
           </g>
         ))}
       </svg>
-      <button className={styles.skip} onClick={() => dismissRef.current()} autoFocus>
-        Skip intro <span aria-hidden="true">↗</span>
-      </button>
     </dialog>
   );
 }

@@ -1,32 +1,23 @@
-# Nhan Tran Portfolio
+# Nhan Tran
 
-A planned recruiter-facing portfolio for Nhan Tran, a Johns Hopkins computer science student pursuing software engineering internships and AI/ML research opportunities, especially in biomedical imaging, computational medicine, genomics, and surgical technology.
+Hi, I’m Nhan, a computer science student at Johns Hopkins University pursuing a B.S. in Computer Science (2025–2028). I’m interested in software engineering, machine learning, and building technology for medicine, particularly biomedical imaging, computational medicine, genomics, and surgical robotics.
 
-## Current status
+My work spans full-stack applications, data pipelines, and machine-learning workflows. I enjoy connecting the engineering behind a system with the research questions it helps people explore. I’m seeking software engineering internships and AI/ML research opportunities where I can contribute to useful, carefully built tools.
 
-The design and implementation brief is complete. The application remains the Next.js starter; portfolio interface implementation has not begun. The existing stack is Next.js App Router, React, strict TypeScript, Tailwind CSS, and npm.
+## Technical toolkit
 
-- [AGENTS.md](AGENTS.md) contains the authoritative portfolio-building instructions, verified résumé facts, privacy rules, and engineering standards.
-- [Design and implementation brief](docs/design-implementation-brief.md) documents the page structure, component/data plan, responsive and accessibility requirements, and implementation sequence.
+- **Programming:** Python, Java, JavaScript, SQL, MATLAB, C++, C#, R, HTML/CSS.
+- **Machine learning and scientific computing:** PyTorch, TensorFlow, scikit-learn, NumPy, SciPy, Pandas, Matplotlib.
+- **Application and data tools:** Django, Docker, AWS, Neo4j.
 
-## Planned portfolio
+## About this repository
 
-- `/`: hero, featured work, research and engineering experience, grouped technical toolkit, education, and contact.
-- `/projects/plasmidcheck`: the first featured project and full-stack case study.
-- `/projects/dental-xray-classifier`: the second featured project and ML case study.
+This repository contains my personal portfolio website, built with Next.js, React, TypeScript, and Tailwind CSS. It is currently in early development: the robotic-grape intro is implemented, while the portfolio sections and project case studies are planned.
 
-The provisional direction is modern, dark, and technical: near-black or deep navy surfaces, high-contrast typography, one restrained cool accent, subtle grids and thin dividers, strong hierarchy, and restrained motion. Project work takes priority over decoration. Final fonts, exact colors and spacing, motion references, project-card composition, and design attribution await inspiration review.
+The visual identity draws on my interests in medical robotics: a stylized grape and two friendly robotic arms introduce the site, with project work and research remaining the focus of the portfolio.
 
-## Pending inspiration URLs
+## Connect
 
-- Inspiration URL 1: pending
-- Inspiration URL 2: pending
-- Inspiration URL 3: pending
-
-No inspiration sites have been reviewed. Do not invent sources or attribution.
-
-## Content and privacy
-
-The latest software résumé has been inspected and compared with AGENTS.md. Its private original remains local under `references/private/`, which is ignored by Git. Do not stage, commit, or publish it, its phone number, or unnecessary personal information. Publish only supported portfolio facts; exclude patient data, proprietary materials, internal screenshots, and unpublished research results. Do not invent project metrics or links.
-
-Implementation proceeds in small milestones: semantic homepage, design system after inspiration review, reusable content model, case studies, validated contact flow, persistence, and testing/deployment readiness. Database, authentication, and admin work do not belong in the initial static interface milestone. Deployment requires separate authorization.
+- [Email](mailto:t.nhan.trn@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/tran-t-nhan/)
+- [GitHub](https://github.com/NonTron29)

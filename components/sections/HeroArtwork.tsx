@@ -4,10 +4,6 @@ export default function HeroArtwork() {
     <div className="hero-artwork" aria-hidden="true">
       <svg viewBox="0 0 560 540" fill="none">
         <defs>
-          <linearGradient id="hero-grape" x1="220" y1="180" x2="345" y2="370" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#c9a6ef" />
-            <stop offset="1" stopColor="#7856aa" />
-          </linearGradient>
           <radialGradient id="hero-surface">
             <stop stopColor="#243348" />
             <stop offset="1" stopColor="#111d30" />
@@ -20,10 +16,39 @@ export default function HeroArtwork() {
         <circle cx="434" cy="108" r="7" fill="#91cebd" />
         <circle cx="107" cy="413" r="5" fill="#b496d5" />
         <ellipse cx="280" cy="385" rx="83" ry="11" fill="#080f1b" opacity=".6" />
-        <path d="M280 197C195 163 199 342 258 361C274 368 285 368 302 361C361 342 365 163 280 197Z" fill="url(#hero-grape)" stroke="#d2b6ed" strokeWidth="2" />
-        <path d="M280 196C276 179 282 166 292 158" stroke="#8acdb7" strokeWidth="7" strokeLinecap="round" />
-        <path d="M286 176C299 143 326 149 340 160C329 183 307 190 286 176Z" fill="#83c7b1" />
-        <path d="M240 226C229 238 228 254 230 264" stroke="#f0e0ff" strokeWidth="8" strokeLinecap="round" opacity=".65" />
+        {/* A small collection of fruits, each with its own silhouette and color. */}
+        <g>
+          <circle cx="344" cy="194" r="43" fill="#eaaa50" stroke="#f7c77f" strokeWidth="2" />
+          <path d="M318 179Q321 166 333 164" stroke="#ffe0ac" strokeWidth="6" strokeLinecap="round" />
+          <path d="M344 151Q347 134 359 131" stroke="#87b99c" strokeWidth="5" strokeLinecap="round" />
+          <path d="M348 150Q371 129 383 149Q367 164 348 150" fill="#8fc5a5" />
+          <circle cx="357" cy="208" r="2" fill="#d18b3a" />
+          <circle cx="368" cy="192" r="2" fill="#d18b3a" />
+          <circle cx="346" cy="222" r="2" fill="#d18b3a" />
+        </g>
+        <g>
+          <path d="M218 207C164 190 180 242 207 267Q219 276 231 263C261 234 271 190 218 207Z" fill="#e78e9b" stroke="#f6b9bd" strokeWidth="2" />
+          <path d="M195 207L211 192L220 202L235 191L244 208L226 215L217 207L206 216Z" fill="#84bda2" />
+          <path d="M201 226L203 230M220 222L222 226M236 225L234 229M213 243L215 247M228 241L226 245" stroke="#ffe3b7" strokeWidth="3" strokeLinecap="round" />
+        </g>
+        <g>
+          <path d="M336 288C317 288 326 308 309 328C282 361 306 385 338 382C372 385 390 359 365 328C349 308 356 288 336 288Z" fill="#aac87c" stroke="#cedda0" strokeWidth="2" />
+          <path d="M336 289Q332 274 341 266" stroke="#93aa94" strokeWidth="5" strokeLinecap="round" />
+          <path d="M341 283Q357 263 372 277Q361 290 341 283" fill="#79b89a" />
+          <path d="M315 340Q305 353 313 363" stroke="#e4edbf" strokeWidth="5" strokeLinecap="round" />
+        </g>
+        <g>
+          <path d="M280 237C252 217 218 239 231 283C242 321 254 337 280 326C304 338 319 319 328 281C339 239 308 218 280 237Z" fill="#bc667f" stroke="#e4a0b1" strokeWidth="2" />
+          <path d="M280 237Q274 218 283 207" stroke="#9fba9b" strokeWidth="6" strokeLinecap="round" />
+          <path d="M282 222Q293 199 314 211Q307 230 282 222" fill="#8dc2a4" />
+          <path d="M247 249Q239 261 244 276" stroke="#f4bfca" strokeWidth="6" strokeLinecap="round" />
+        </g>
+        <g fill="#899ac9" stroke="#b8c5e6" strokeWidth="2">
+          <circle cx="237" cy="343" r="18" />
+          <circle cx="264" cy="350" r="18" />
+          <circle cx="245" cy="370" r="17" />
+          <path d="M234 336L237 340L241 336M261 343L264 347L268 343M242 363L245 367L249 363" stroke="#586d9d" strokeWidth="3" strokeLinecap="round" />
+        </g>
         {[false, true].map((right) => (
           <g key={String(right)} transform={right ? "translate(560 0) scale(-1 1)" : undefined}>
             <path d="M76 349L124 277L160 306L202 272" stroke="#0a1323" strokeWidth="30" strokeLinejoin="round" strokeLinecap="round" />

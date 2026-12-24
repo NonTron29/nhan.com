@@ -11,7 +11,15 @@ export default function SiteHeader() {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
+    >
       <div className="container header-inner">
         <Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label="Nhan Tran, home">
           <svg width="28" height="30" viewBox="0 0 28 30" fill="none" aria-hidden="true">
@@ -35,15 +43,10 @@ export default function SiteHeader() {
           id="site-navigation"
           aria-label="Main navigation"
           className={`site-nav${open ? " is-open" : ""}`}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") {
-              setOpen(false);
-              toggleRef.current?.focus();
-            }
-          }}
         >
+          <Link href="/resume" aria-current={pathname === "/resume" ? "page" : undefined} onClick={() => setOpen(false)}>Resume</Link>
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setOpen(false)}>Home</Link>
-          <Link href="/resume" aria-current={pathname === "/resume" ? "page" : undefined} onClick={() => setOpen(false)}>Résumé</Link>
+          <Link href="/play" aria-current={pathname === "/play" ? "page" : undefined} onClick={() => setOpen(false)}>Fruit Lab</Link>
           <a className="nav-contact" href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>Let’s talk <span aria-hidden="true">↗</span></a>
         </nav>
       </div>

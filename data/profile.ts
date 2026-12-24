@@ -6,8 +6,7 @@ export const profile = {
   university: "Johns Hopkins University",
 } as const;
 
-// Replace the PDF at this stable URL to update every download link.
+// Replace the PDF at this stable URL to update the embedded resume.
 export const resume = {
   href: "/resume/nhan-tran-resume.pdf",
-  downloadName: "Nhan_Tran_Resume.pdf",
 } as const;

@@ -394,10 +394,7 @@ h1 span {
   }
 }
 
-@media (max-width: 700px) {
-  .container {
-    width: calc(100% - 40px);
-  }
+@media (max-width: 900px) {
   .header-inner {
     min-height: 80px;
     flex-wrap: wrap;
@@ -433,6 +430,12 @@ h1 span {
   }
   .site-nav .nav-contact {
     justify-content: space-between;
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    width: calc(100% - 40px);
   }
   .home-main {
     padding-top: 40px;

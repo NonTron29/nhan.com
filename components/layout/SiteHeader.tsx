@@ -46,6 +46,7 @@ export default function SiteHeader() {
         >
           <Link href="/resume" aria-current={pathname === "/resume" ? "page" : undefined} onClick={() => setOpen(false)}>Resume</Link>
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={() => setOpen(false)}>Home</Link>
+          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={() => setOpen(false)}>About</Link>
           <Link href="/play" aria-current={pathname === "/play" ? "page" : undefined} onClick={() => setOpen(false)}>Fruit Lab</Link>
           <a className="nav-contact" href={`mailto:${profile.email}`} onClick={() => setOpen(false)}>Let’s talk <span aria-hidden="true">↗</span></a>
         </nav>

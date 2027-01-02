@@ -294,6 +294,19 @@ h1 span {
   font-size: .75rem;
 }
 
+.projects-section {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(28px, 5vw, 52px);
+}
+
+.projects-section h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.05em;
+}
+
 .site-footer {
   display: flex;
   justify-content: space-between;

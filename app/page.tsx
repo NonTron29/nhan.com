@@ -29,6 +29,9 @@ export default function Home() {
           <span className="eyebrow">At the intersection of</span>
           <span>Software engineering</span><span>Machine learning</span><span>Biomedical computing</span>
         </div>
+        <section id="projects" className="projects-section" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+        </section>
       </main>
     </>
   );
